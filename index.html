@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Abu's Soft DVD Timer</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family:
+          "SF Pro Display",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        touch-action: none;
+      }
+
+      body {
+        height: 100vh;
+        width: 100vw;
+        background: #000000;
+        overflow: hidden;
+        position: fixed;
+      }
+
+      .dvd {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-weight: 700;
+        user-select: none;
+        color: #aec6cf; 
+        gap: 8px;
+        text-align: center;
+        will-change: left, top;
+      }
+
+      .dvd-time {
+        font-size: 70px;
+        transition: color 0.6s ease-in-out;
+      }
+
+      .dvd-text {
+        font-size: 20px;
+        color: #000000;
+        border: none;
+        padding: 10px 25px;
+        border-top-left-radius: 300px;
+        border-bottom-right-radius: 300px;
+        background: #aec6cf; 
+        transition: background-color 0.6s ease-in-out;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dvd" id="dvd">
+      <div class="dvd-time" id="clock">00:00</div>
+      <div class="dvd-text" id="text-bg">Abu's Timer</div>
+    </div>
+
+    <script>
+      const dvd = document.getElementById("dvd");
+      const textBg = document.getElementById("text-bg");
+
+      let x = Math.random() * 50;
+      let y = Math.random() * 50;
+      let dx = 0.4;
+      let dy = 0.4;
+
+      const softColors = [
+        "#AEC6CF",
+        "#FFB7B2",
+        "#B2E2F2",
+        "#C2B28F",
+        "#E0BBE4",
+        "#BFFCC6",
+        "#FDFD96",
+        "#FFDAC1",
+        "#E2F0CB",
+        "#C5E1A5",
+        "#81D4FA",
+        "#CE93D8",
+        "#FFAB91",
+        "#B39DDB",
+        "#90CAF9",
+        "#A5D6A7",
+        "#FFF59D",
+        "#F48FB1",
+        "#80CBC4",
+        "#BCAAA4",
+      ];
+
+      function changeColor() {
+        let newColor =
+          softColors[Math.floor(Math.random() * softColors.length)];
+
+        dvd.style.color = newColor;
+        textBg.style.backgroundColor = newColor;
+      }
+
+      function animate() {
+        const w = window.innerWidth - dvd.offsetWidth;
+        const h = window.innerHeight - dvd.offsetHeight;
+
+        x += dx;
+        y += dy;
+
+        if (x >= w || x <= 0) {
+          dx *= -1;
+          x = Math.max(0, Math.min(x, w));
+          changeColor();
+        }
+
+        if (y >= h || y <= 0) {
+          dy *= -1;
+          y = Math.max(0, Math.min(y, h));
+          changeColor();
+        }
+
+        dvd.style.left = x + "px";
+        dvd.style.top = y + "px";
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener("resize", () => {
+        const w = window.innerWidth - dvd.offsetWidth;
+        const h = window.innerHeight - dvd.offsetHeight;
+        if (x > w) x = w - 5;
+        if (y > h) y = h - 5;
+      });
+
+      animate();
+
+      function updateClock() {
+        const now = new Date();
+        const options = {
+          timeZone: "Asia/Tashkent",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        };
+        const formatter = new Intl.DateTimeFormat("uz-UZ", options);
+        document.getElementById("clock").textContent = formatter.format(now);
+      }
+
+      setInterval(updateClock, 1000);
+      updateClock();
+
+      document.addEventListener("touchmove", (e) => e.preventDefault(), {
+        passive: false,
+      });
+    </script>
+  </body>
+</html>
